@@ -1,8 +1,8 @@
-name: Deploy thehsiddarth.com with Social media shortcuts added
+name: Deploy thehsiddarth.com with F1
 
 on:
   push:
-    branches: [main] 
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
     steps:
       - name: Checkout basic resume (Main Site)
         uses: actions/checkout@v4
-        
+
       - name: Checkout Project Helix
         uses: actions/checkout@v4
         with:
@@ -35,16 +35,25 @@ jobs:
           mkdir -p helix
           cp -r _temp_helix/dashboard/* helix/
           rm -rf _temp_helix
+
       - name: Checkout CaReal
         uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/CaReal
           path: careal
+
       - name: Checkout PROOF
         uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/PROOF
           path: _temp_proof
+
+      - name: Checkout f1
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/f1
+          path: f1
+
       - name: Generate Social Redirects
         run: |
           create_redirect() {
@@ -79,7 +88,6 @@ jobs:
           cp -r _temp_proof/proof/static/* proof/
           rm -rf _temp_proof
 
-     
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
@@ -91,6 +99,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        
-       
-      
