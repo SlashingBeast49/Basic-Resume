@@ -1,4 +1,4 @@
-name: Deploy thehsiddarth.com with F1 Game + ScreenSaver
+name: Deploy thehsiddarth.com with F1 Game and ScreenSaver
 
 on:
   push:
