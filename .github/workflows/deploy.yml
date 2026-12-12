@@ -1,4 +1,4 @@
-name: Deploy thehsiddarth.com with F1 Sounds
+name: Deploy thehsiddarth.com with custom poster
 
 on:
   push:
