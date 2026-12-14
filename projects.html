@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="H. Siddarth — complete archive of data science builds, client-side tools, and unnecessary sidequests.">
-  <meta name="theme-color" content="#111311">
+  <meta name="theme-color" id="themeColor" content="#111311">
   <title>Projects & Sidequests — H. Siddarth</title>
   <link rel="icon" href="assets/biting.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,18 +14,22 @@
   <link rel="stylesheet" href="style.css">
   <style>
     /* Fix 2-row sidequest grid collision & spacing on projects.html */
-    .sidequest-grid {
-      gap: 16px;
+    @media (min-width: 601px) {
+      .sidequest-grid {
+        gap: 16px;
+      }
+      .sidequest-card {
+        min-height: 310px;
+        gap: 14px;
+      }
+      .sidequest-card:nth-child(2) {
+        transform: none;
+      }
     }
-    .sidequest-card {
-      min-height: 310px;
-      gap: 14px;
-    }
-    .sidequest-card:nth-child(2) {
-      transform: none;
-    }
-    .sidequest-card:nth-child(2):hover {
-      transform: translateY(-5px) rotate(-.4deg);
+    @media (hover: hover) and (min-width: 601px) {
+      .sidequest-card:nth-child(2):hover {
+        transform: translateY(-5px) rotate(-.4deg);
+      }
     }
   </style>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5V24JS5S"></script>
@@ -54,23 +58,26 @@
       <a href="#infra">infra & hardware</a>
       <a href="#sidequests">sidequests</a>
       <a href="#specs">architecture</a>
+      <a href="https://thehsiddarth.com/f1" target="_blank" rel="noreferrer">F1 ↗</a>
     </nav>
 
     <div class="header-actions">
       <a class="terminal-link" href="index.html"><span>←</span> home</a>
       <button id="themeToggle" class="icon-button" type="button" aria-label="Toggle theme">◐</button>
-      <button id="menuToggle" class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <button id="menuToggle" class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu">☰</button>
     </div>
   </header>
 
-  <div id="mobileMenu" class="mobile-menu" hidden>
+  <div id="menuBackdrop" class="mobile-menu-backdrop" hidden></div>
+  <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation" hidden>
     <a href="index.html">← Back to / (Home)</a>
     <a href="#serious">Serious Builds</a>
     <a href="#infra">Infra & Hardware</a>
     <a href="#sidequests">Sidequests</a>
     <a href="#specs">Architecture</a>
     <a href="index.html#contact">Contact</a>
-  </div>
+    <a class="mobile-menu-featured" href="https://thehsiddarth.com/f1" target="_blank" rel="noreferrer">F1 Duel Suite <span>↗</span></a>
+  </nav>
 
   <main id="main">
     <section id="top" class="hero section">
@@ -86,7 +93,7 @@
 
       <aside class="hero-note">
         <div class="note-top"><span>projects.log</span><span>ALL</span></div>
-        <p>4 flagship systems.</p>
+        <p>5 flagship systems.</p>
         <p>2 infra &amp; hardware tools.</p>
         <p>8 unnecessary sidequests.</p>
         <div class="note-rule"></div>
@@ -113,7 +120,7 @@
           <div class="project-meta"><span>01 / DATA + IN-BROWSER ML</span><span>LIVE AT /HELIX</span></div>
           <div class="project-main">
             <div>
-              <h3>Project Helix</h3>
+              <h3><a class="project-link" href="https://thehsiddarth.com/helix/" target="_blank" rel="noreferrer">Project Helix</a></h3>
               <p class="project-tag">Chemical element dataset pipeline + superheavy element property predictor.</p>
               <p>Started as a 118-element, 15-property JSON → pandas → CSV pipeline with missing-data analysis and provenance tracking. Evolved into an interactive client-side ML dashboard that extrapolates periodic trends to predict properties of hypothetical elements beyond Oganesson (Z &gt; 118) directly in the browser.</p>
             </div>
@@ -121,13 +128,13 @@
               <span>118+ elements</span><span>15 fields</span><span>client-side ML</span><span>pandas</span><span>zero-backend</span>
             </div>
           </div>
-          <a class="card-arrow" href="https://thehsiddarth.com/helix/" target="_blank" rel="noreferrer" aria-label="Open Project Helix">↗</a>
+          <span class="card-arrow" aria-hidden="true">↗</span>
         </article>
         <article class="project-card featured">
           <div class="project-meta"><span>02 / FORENSICS + VERIFICATION</span><span>LIVE AT /PROOF</span></div>
           <div class="project-main">
             <div>
-              <h3>PROOF</h3>
+              <h3><a class="project-link" href="https://thehsiddarth.com/proof/" target="_blank" rel="noreferrer">PROOF</a></h3>
               <p class="project-tag">Deterministic invoice &amp; receipt verification, without magic-word AI marketing.</p>
               <p>An open-source, 100% client-side verification engine that detects receipt tampering by cross-validating baseline documents against Indian GSTIN checksums, bank IFSC codes, line-item subtotal math, and address metadata—without ever uploading sensitive financial files to an external server.</p>
             </div>
@@ -135,13 +142,13 @@
               <li>upload locally</li><li>extract fields</li><li>check GSTIN / IFSC</li><li>audit math</li>
             </ol>
           </div>
-          <a class="card-arrow" href="https://thehsiddarth.com/proof/" target="_blank" rel="noreferrer" aria-label="Open PROOF">↗</a>
+          <span class="card-arrow" aria-hidden="true">↗</span>
         </article>
         <article class="project-card featured">
           <div class="project-meta"><span>03 / FLAGSHIP</span><span>ACTIVE</span></div>
           <div class="project-main">
             <div>
-              <h3>CaReal</h3>
+              <h3><a class="project-link" href="https://thehsiddarth.com/careal" target="_blank" rel="noreferrer">CaReal</a></h3>
               <p class="project-tag">Real-time browser-native telemetry and hardware/system interface.</p>
               <p>Antigravity build Carrer Prediction Model.</p>
             </div>
@@ -149,19 +156,33 @@
               <span>real-time</span><span>client-side</span><span>zero-bloat</span><span>diagnostics</span>
             </div>
           </div>
-          <a class="card-arrow" href="https://thehsiddarth.com/careal" target="_blank" rel="noreferrer" aria-label="Open CaReal on GitHub">↗</a>
+          <span class="card-arrow" aria-hidden="true">↗</span>
         </article>
         <article class="project-card">
           <div class="project-meta"><span>04 / PYTHON CLI</span><span>EXPERIMENT TRACKER</span></div>
           <div class="project-main">
             <div>
-              <h3>Project Forge</h3>
+              <h3><a class="project-link" href="https://github.com/SlashingBeast49/Project-Forge" target="_blank" rel="noreferrer">Project Forge</a></h3>
               <p class="project-tag">A Python CLI for reproducible data + ML experiments.</p>
               <p>Built to stop losing track of hyperparameters and training runs in random notebooks. Uses SQLite-backed experiment records, structured model training logs, and a clean terminal workflow for tracking accuracy across iterations.</p>
             </div>
             <div class="experiment-result"><span>EXP-008</span><strong>0.9667</strong><small>accuracy · recorded SQLite run</small></div>
           </div>
-          <a class="card-arrow" href="https://github.com/SlashingBeast49/Project-Forge" target="_blank" rel="noreferrer" aria-label="Open Project Forge on GitHub">↗</a>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="project-card featured">
+          <div class="project-meta"><span>05 / WEB · INTERACTIVE</span><span>LIVE AT /F1</span></div>
+          <div class="project-main">
+            <div>
+              <h3><a class="project-link" href="https://thehsiddarth.com/f1" target="_blank" rel="noreferrer">F1 Duel Suite</a></h3>
+              <p class="project-tag">An interactive 6-module Formula 1 motorsport hub built for desktop &amp; mobile.</p>
+              <p>Head-to-head stopwatch duels with IndexedDB standings, a custom F1 poster studio with live QR sharing, a 2D circuit lap-time predictor, a 5-light reflex timer, a 20-lap pit-wall race strategist with Web Audio FX, and a live F1 trivia broadcast.</p>
+            </div>
+            <div class="project-specs">
+              <span>6 modules</span><span>Canvas</span><span>IndexedDB</span><span>Web Audio</span><span>zero-backend</span>
+            </div>
+          </div>
+          <span class="card-arrow" aria-hidden="true">↗</span>
         </article>
       </div>
     </section>
@@ -177,7 +198,7 @@
           <div class="project-meta"><span>05 / WEB SERIAL API</span><span>CAVALLO ENTERPRISES</span></div>
           <div class="project-main">
             <div>
-              <h3>Cavallo Hardware Tooling</h3>
+              <h3><a class="project-link" href="https://thehsiddarth.com/cav" target="_blank" rel="noreferrer">Cavallo Hardware Tooling</a></h3>
               <p class="project-tag">Browser-native serial diagnostics and developer initiatives.</p>
               <p>Co-founded Cavallo Enterprises to build real stuff.</p>
             </div>
@@ -185,21 +206,21 @@
               <span>Web Serial API</span><span>hardware</span><span>zero-driver</span><span>cavalloenterprises.in</span>
             </div>
           </div>
-          <a class="card-arrow" href="https://thehsiddarth.com/cav" target="_blank" rel="noreferrer" aria-label="Open Cavallo Enterprises">↗</a>
+          <span class="card-arrow" aria-hidden="true">↗</span>
         </article>
         <article class="project-card">
           <div class="project-meta"><span>06 / CI/CD ORCHESTRATION</span><span>PRODUCTION INFRA</span></div>
           <div class="project-main">
             <div>
-              <h3>Multi-Repo Pages Stitcher</h3>
+              <h3><a class="project-link" href="https://github.com/SlashingBeast49" target="_blank" rel="noreferrer">Multi-Repo Pages Stitcher</a></h3>
               <p class="project-tag">Single-artifact static router using GitHub Actions.</p>
-              <p>Instead of paying for reverse proxies or managing scattered subdomains, a custom YAML pipeline checks out separate repositories (<code>basic-resume</code>, <code>Project-Helix/dashboard</code>, and <code>PROOF/proof/static</code>), compiles instant HTML/JS social redirect stubs, and deploys everything under <code>thehsiddarth.com</code> in 28 seconds.</p>
+              <p>Instead of paying for reverse proxies or managing scattered subdomains, a custom YAML pipeline checks out separate repositories (<code>Basic-Resume</code>, <code>Project-Helix/dashboard</code>, <code>CaReal</code>, <code>PROOF/proof/static</code>, and <code>f1</code>), compiles instant HTML/JS social redirect stubs, and deploys everything under <code>thehsiddarth.com</code> in 28 seconds.</p>
             </div>
             <ol class="mini-steps">
               <li>checkout repos</li><li>flatten subpaths</li><li>compile redirects</li><li>ship artifact</li>
             </ol>
           </div>
-          <a class="card-arrow" href="https://github.com/SlashingBeast49" target="_blank" rel="noreferrer" aria-label="Open GitHub Profile">↗</a>
+          <span class="card-arrow" aria-hidden="true">↗</span>
         </article>
       </div>
     </section>

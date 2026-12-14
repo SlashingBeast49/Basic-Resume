@@ -1,4 +1,4 @@
-name: Deploy thehsiddarth.com with custom poster
+name: Deploy thehsiddarth.com with mobile interface and F1 Integration to main site
 
 on:
   push:

@@ -21,15 +21,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      padding: 2rem;
+      min-height: 100dvh;
+      padding: 1.5rem;
     }
     .container {
       max-width: 480px;
       width: 100%;
       border: 1px solid var(--border);
       background: var(--surface);
-      padding: 2.5rem;
+      padding: 2rem;
       border-radius: 8px;
     }
     .code {
@@ -65,7 +65,10 @@
       gap: 0.75rem;
     }
     a {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
       text-align: center;
       text-decoration: none;
       color: var(--text);
@@ -73,6 +76,7 @@
       padding: 0.75rem 1rem;
       border-radius: 6px;
       font-size: 0.9rem;
+      touch-action: manipulation;
       transition: background 0.15s, border-color 0.15s;
     }
     a:hover {
@@ -89,6 +93,17 @@
     a.primary:hover {
       background: #e0e0e0;
     }
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.5rem;
+      }
+      .links {
+        grid-template-columns: 1fr;
+      }
+      a.primary {
+        grid-column: auto;
+      }
+    }
   </style>
 </head>
 <body>
@@ -97,15 +112,22 @@
     <h1>Route not found.</h1>
     <p>The requested path <span class="path" id="bad-path"></span> does not exist on <strong>thehsiddarth.com</strong>.</p>
     <div class="links">
-      <a href="/" class="primary">← Back to Home</a>
-      <a href="/helix/">Project Helix</a>
-      <a href="/proof/">Project PROOF</a>
-      <a href="/github/">GitHub</a>
-      <a href="/xpe/">X / Twitter</a>
+      <a href="index.html" data-prod-href="/" class="primary">← Back to Home</a>
+      <a href="https://thehsiddarth.com/f1/" data-prod-href="/f1/">F1 Duel Suite</a>
+      <a href="projects.html" data-prod-href="/projects.html">Projects</a>
+      <a href="https://thehsiddarth.com/helix/" data-prod-href="/helix/">Project Helix</a>
+      <a href="https://thehsiddarth.com/proof/" data-prod-href="/proof/">Project PROOF</a>
+      <a href="https://thehsiddarth.com/github/" data-prod-href="/github/">GitHub</a>
+      <a href="https://thehsiddarth.com/xpe/" data-prod-href="/xpe/">X / Twitter</a>
     </div>
   </div>
   <script>
     document.getElementById('bad-path').textContent = window.location.pathname;
+    if (window.location.protocol !== 'file:') {
+      document.querySelectorAll('[data-prod-href]').forEach((link) => {
+        link.setAttribute('href', link.dataset.prodHref);
+      });
+    }
   </script>
 </body>
 </html>
