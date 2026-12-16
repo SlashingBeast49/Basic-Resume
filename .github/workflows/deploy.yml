@@ -1,4 +1,4 @@
-name: Deploy thehsiddarth.com with Pass
+name: Deploy thehsiddarth.com with Pass (Encrypted)
 
 on:
   push:
@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   build:
+    environment:
+      name: github-pages
     runs-on: ubuntu-latest
     steps:
       - name: Checkout basic resume (Main Site)
@@ -50,6 +52,11 @@ jobs:
         with:
           repository: ${{ github.repository_owner }}/f1
           path: f1
+
+      - name: Inject encrypted F1 admin hash
+        env:
+          F1_ADMIN_PASSWORD: ${{ secrets.F1_ADMIN_PASSWORD }}
+        run: node f1/f1-duel/backend/inject-admin-hash.js
 
       - name: Generate Social Redirects
         run: |
