@@ -1,4 +1,4 @@
-name: Deploy thehsiddarth.com with Public Dashboard (F1 Duel)
+name: Deploy thehsiddarth.com with Pass
 
 on:
   push:
