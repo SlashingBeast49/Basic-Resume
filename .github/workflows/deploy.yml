@@ -1,4 +1,4 @@
-name: Deploy thehsiddarth.com with Pass (Encrypted)
+name: Deploy thehsiddarth.com with Waitlist F1
 
 on:
   push:
