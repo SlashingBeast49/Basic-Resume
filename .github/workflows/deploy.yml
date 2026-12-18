@@ -1,4 +1,4 @@
-name: Deploy thehsiddarth.com with Waitlist F1
+name: Deploy thehsiddarth.com with singlecar mode
 
 on:
   push:
