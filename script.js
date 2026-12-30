@@ -75,6 +75,7 @@ const commands = {
   about       short bio
   whoami      identify the human
   projects    serious projects
+  jee         JEE Intelligence platform
   f1          interactive F1 Duel Suite
   sidequests  unnecessary projects
   now         what I'm doing
@@ -88,14 +89,15 @@ const commands = {
   exit        return to the top`,
   about: () => "H. Siddarth — 11th-grade PCMC student exploring programming, data science, AI and software by building things.",
   whoami: () => "h.siddarth\nstudent / builder / professional debugger of his own code",
-  projects: () => "Project Helix — https://thehsiddarth.com/helix/\nPROOF — https://thehsiddarth.com/proof/\nCaReal — https://thehsiddarth.com/careal\nProject Forge — https://github.com/SlashingBeast49/Project-Forge\nF1 Duel Suite — https://thehsiddarth.com/f1",
+  projects: () => "Project Helix — https://thehsiddarth.com/helix/\nPROOF — https://thehsiddarth.com/proof/\nCaReal — https://thehsiddarth.com/careal\nProject Forge — https://github.com/SlashingBeast49/Project-Forge\nF1 Duel Suite — https://thehsiddarth.com/f1\nJEE Intelligence — https://thehsiddarth.com/jee/",
+  jee: () => "JEE Intelligence — Don't just track your marks. Understand your mind.\n64 chapters · 27 curated questions · Mistake DNA · Cloudflare D1 email sync · zero fabricated stats\nLive: https://thehsiddarth.com/jee/\nApp: https://thehsiddarth.com/jee/app.html",
   f1: () => "F1 Duel Suite — 6-module interactive motorsport web hub\nModules: F1 Duel · Poster Studio · Guess Lap Time · Reaction Test · Race Strategist · F1 Facts\nLive: https://thehsiddarth.com/f1",
   sidequests: () => "Rickroll Checker\nAbsurd README Generator\nProject Φ\n...more questionable ideas incoming",
-  now: () => "JEE prep\nPython + data science\nbuilding Helix / Forge / PROOF / F1 Duel Suite",
+  now: () => "JEE prep\nPython + data science\nbuilding JEE Intelligence / Helix / Forge / PROOF / F1 Duel Suite",
   skills: () => "Python · HTML · CSS · JavaScript\npandas · JSON/CSV · SQLite · Git/GitHub\nexploring: data science · ML · AI · APIs",
-  journey: () => "started programming → small Python projects → Forge → Helix → F1 Duel Suite → data science / AI / ML → current JEE + coding phase",
+  journey: () => "started programming → small Python projects → Forge → Helix → F1 Duel Suite → JEE Intelligence → data science / AI / ML → current JEE + coding phase",
   contact: () => "email: me@thehsiddarth.com\ngithub: SlashingBeast49\nx: @thehsiddarth\nlinkedin: H. Siddarth",
-  ls: () => "about/  projects/  f1/  sidequests/  now/  lab/  notes/  journey/  uses/  contact/  terminal/",
+  ls: () => "about/  projects/  jee/  f1/  sidequests/  now/  lab/  notes/  journey/  uses/  contact/  terminal/",
   "cat about.txt": () => "I learn best by building things.\nSome are serious. Some are experiments. Some are completely unnecessary.",
   neofetch: () => "        H S\n   ┌─────────────┐\n   │ HS / student │\n   │ PCMC + JEE   │\n   │ Python       │\n   │ data curious │\n   └─────────────┘\n uptime: still going",
   sudo: () => "nice try. this terminal has absolutely no privileges.",

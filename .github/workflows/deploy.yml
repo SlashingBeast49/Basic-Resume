@@ -54,6 +54,20 @@ jobs:
           repository: ${{ github.repository_owner }}/f1
           path: f1
 
+      - name: Checkout JEE Intelligence
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/JEE-INTLG
+          path: _temp_jee
+
+      - name: Move JEE Intelligence static files to /jee
+        run: |
+          mkdir -p jee
+          cp _temp_jee/index.html jee/index.html
+          cp _temp_jee/app.html jee/app.html
+          cp _temp_jee/cloud-config.js jee/cloud-config.js
+          rm -rf _temp_jee
+
       - name: Generate Social Redirects
         run: |
           create_redirect() {
