@@ -1,4 +1,4 @@
-name: Deploy thehsiddarth.com with mobile interface and F1 Integration to main site
+name: Deploy thehsiddarth.com with singlecar mode
 
 on:
   push:
@@ -15,10 +15,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout basic resume (Main Site)
@@ -68,6 +67,11 @@ jobs:
           cp _temp_jee/cloud-config.js jee/cloud-config.js
           rm -rf _temp_jee
 
+      - name: Inject encrypted F1 admin hash
+        env:
+          F1_ADMIN_PASSWORD: ${{ secrets.F1_ADMIN_PASSWORD }}
+        run: node f1/f1-duel/backend/inject-admin-hash.js
+
       - name: Generate Social Redirects
         run: |
           create_redirect() {
@@ -102,14 +106,24 @@ jobs:
           cp -r _temp_proof/proof/static/* proof/
           rm -rf _temp_proof
 
+      - name: Clean nested git metadata
+        run: rm -rf careal/.git f1/.git
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: '.'
 
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
