@@ -1,4 +1,4 @@
-name: Deploy thehsiddarth.com with singlecar mode
+name: Deploy thehsiddarth.com with JEE ADMIN
 
 on:
   push:
